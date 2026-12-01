@@ -5,7 +5,7 @@
 
 | 항목 | 내용 |
 | --- | --- |
-| 라이브(예정) | Vercel 배포 시 `https://winekorea-3d.vercel.app` (아래 “배포” 참고) |
+| 라이브 | **https://trsy217-glitch.github.io/winekorea-3d-demo/** (GitHub Pages, 아래 “배포” 참고) |
 | 단일 실행 파일 | `downloads/winekorea-3d-demo.html` (607KB, 더블클릭으로 실행) |
 | 기술 | Three.js r180 + Vite 7, 외부 이미지·모델 파일 0개(모든 텍스처·모델 절차 생성) |
 | 구성 | 4개 존 + 예약 모달 + 현장 QR/MR 미리보기 |
@@ -48,31 +48,31 @@ npm run inline       # dist + JS/CSS 인라인 → downloads/winekorea-3d-demo.h
 
 `?q=low` 를 붙이면 저사양 모드(안티앨리어싱 끄기, 픽셀비 1)로 열립니다.
 
-## 배포 (1단계)
+## 배포 (GitHub Pages — 2026-12-01 완료)
 
-이 작업 환경에는 **Vercel 로그인 정보가 없고, GitHub 저장소를 새로 만들 권한도 없어** 실제 URL 배포는
-한 단계 남겨 두었습니다. 둘 중 하나만 하면 됩니다.
+| 항목 | 내용 |
+| --- | --- |
+| 저장소 | `https://github.com/trsy217-glitch/winekorea-3d-demo` (Public) |
+| 라이브 | **`https://trsy217-glitch.github.io/winekorea-3d-demo/`** |
+| 방식 | `main` = 소스, `gh-pages` = 빌드 산출물 → Pages가 `gh-pages` 루트를 서빙 |
 
-**A. Vercel CLI (가장 빠름)**
+`dist/`는 `.gitignore`에 있어 소스 브랜치에는 올리지 않고, 빌드 결과만 `gh-pages`에 push합니다.
 
 ```bash
 cd repos/winekorea-3d
-npx vercel login     # 브라우저에서 소영 님 계정으로 1회 로그인
-npx vercel --prod    # 배포 후 https://winekorea-3d.vercel.app 형태의 URL 출력
+npm run build
+
+# 빌드 결과를 gh-pages 브랜치로 올리기
+rm -rf /tmp/ghp && mkdir /tmp/ghp && cp -r dist/. /tmp/ghp/ && touch /tmp/ghp/.nojekyll
+cd /tmp/ghp && git init -b gh-pages \
+  && git add -A && git commit -m "deploy: 빌드 산출물" \
+  && git push --force https://github.com/trsy217-glitch/winekorea-3d-demo.git gh-pages
 ```
 
-**B. GitHub 저장소 + Vercel 자동 배포 (효소세상·쇼룸과 같은 방식)**
+수정한 소스는 `main`에 push하고, 위 명령으로 `gh-pages`를 갱신하면 1분 안에 라이브에 반영됩니다.
+(약 600KB, Three.js 포함. 서버·DB 없음.)
 
-1. GitHub에서 `trsy217-glitch/winekorea-3d` 저장소를 새로 만듭니다(빈 저장소).
-2. ```bash
-   cd repos/winekorea-3d
-   git init && git add . && git commit -m "feat: winekorea 3d demo"
-   git remote add origin https://github.com/trsy217-glitch/winekorea-3d.git
-   git push -u origin main
-   ```
-3. Vercel에서 “Add New → Project → winekorea-3d Import” → Framework `Vite` → Deploy.
-
-정적 사이트라 서버·DB가 필요 없고, 첫 로딩은 약 600KB(Three.js 포함)입니다.
+> Vercel로 옮길 경우: `gh-pages` 대신 Vercel에 저장소를 Import하고 Framework `Vite`를 고르면 같은 결과가 나옵니다.
 
 ## 수정 포인트
 
